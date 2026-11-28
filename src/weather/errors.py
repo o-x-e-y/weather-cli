@@ -1,0 +1,2 @@
+class WeatherError(RuntimeError):
+    pass
