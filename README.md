@@ -3,9 +3,10 @@
 **Hour-by-hour weather for anywhere, in plain text.** `weather` asks
 [Open-Meteo](https://open-meteo.com) for the hours you care about. It prints a
 table, or a summary of a window, such as "will it rain between 8 and 10?"
-There's no key and no account, and each answer is one request, so it's easy to
-script and cheap for an AI assistant to call. Past dates come from the ERA5
-archive, so it can also tell you what the weather actually was.
+There's no key and no account, and each answer is one request (two when it
+looks up a place name), so it's easy to script and cheap for an AI assistant
+to call. Past dates come from the ERA5 archive, so it can also tell you what
+the weather actually was.
 
 ```sh
 weather                               # today, hourly, at home
