@@ -8,11 +8,17 @@ from weather.errors import WeatherError
 TODAY = dt.date(2026, 11, 28)
 
 
-@pytest.mark.parametrize(("text", "day"), [
-    ("today", TODAY), ("tomorrow", dt.date(2026, 11, 29)), ("yesterday", dt.date(2026, 11, 27)),
-    ("+3", dt.date(2026, 12, 1)), ("-28", dt.date(2026, 10, 31)),
-    ("2026-08-13", dt.date(2026, 8, 13)),
-])
+@pytest.mark.parametrize(
+    ("text", "day"),
+    [
+        ("today", TODAY),
+        ("tomorrow", dt.date(2026, 11, 29)),
+        ("yesterday", dt.date(2026, 11, 27)),
+        ("+3", dt.date(2026, 12, 1)),
+        ("-28", dt.date(2026, 10, 31)),
+        ("2026-08-13", dt.date(2026, 8, 13)),
+    ],
+)
 def test_resolve_date(text, day):
     assert resolve_date(text, TODAY) == day
 

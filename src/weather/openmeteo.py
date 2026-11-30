@@ -62,16 +62,23 @@ def hours(place: Place, day: dt.date, today: dt.date) -> list[dict]:
     params = {"latitude": place.lat, "longitude": place.lon, "timezone": TZ_NAME}
     if source(day, today) == "archive":
         fields = {k: v for k, v in FIELDS.items() if k != "prob"}
-        data = get_json(ARCHIVE, params | {"hourly": ",".join(fields.values()),
-                                           "start_date": day.isoformat(),
-                                           "end_date": day.isoformat()})
+        data = get_json(
+            ARCHIVE,
+            params
+            | {
+                "hourly": ",".join(fields.values()),
+                "start_date": day.isoformat(),
+                "end_date": day.isoformat(),
+            },
+        )
     else:
         days = (day - today).days + 1
         if days > FORECAST_DAYS:
             raise WeatherError(f"{day} is beyond the {FORECAST_DAYS}-day forecast horizon")
         fields = FIELDS
-        data = get_json(FORECAST, params | {"hourly": ",".join(fields.values()),
-                                            "forecast_days": days})
+        data = get_json(
+            FORECAST, params | {"hourly": ",".join(fields.values()), "forecast_days": days}
+        )
     hourly = data["hourly"]
     rows = []
     for i, stamp in enumerate(hourly["time"]):
