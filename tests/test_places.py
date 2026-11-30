@@ -9,8 +9,9 @@ def files(tmp_path):
     home = tmp_path / "home"
     home.write_text("52.3731,4.8932\n")
     places = tmp_path / "places"
-    places.write_text("# trips\ngroningen 53.2194,6.5665\n\n"
-                      "gron 53.2194,6.5665\nUtrecht 52.0907, 5.1214\n")
+    places.write_text(
+        "# trips\ngroningen 53.2194,6.5665\n\ngron 53.2194,6.5665\nUtrecht 52.0907, 5.1214\n"
+    )
     return home, places
 
 
@@ -40,28 +41,35 @@ def test_names_lead_with_home(files):
 
 def test_coordinates_first(files):
     home, places = files
-    assert resolve("51.0, 4.0", home=home, places=places, geocode=no_geocode) == \
-        Place("51.0, 4.0", 51.0, 4.0)
+    assert resolve("51.0, 4.0", home=home, places=places, geocode=no_geocode) == Place(
+        "51.0, 4.0", 51.0, 4.0
+    )
 
 
 def test_home(files):
     home, places = files
-    assert resolve("HOME", home=home, places=places, geocode=no_geocode) == \
-        Place("home", 52.3731, 4.8932)
+    assert resolve("HOME", home=home, places=places, geocode=no_geocode) == Place(
+        "home", 52.3731, 4.8932
+    )
 
 
 def test_alias_is_case_insensitive_and_skips_geocoding(files):
     home, places = files
-    assert resolve("utrecht", home=home, places=places, geocode=no_geocode) == \
-        Place("Utrecht", 52.0907, 5.1214)
+    assert resolve("utrecht", home=home, places=places, geocode=no_geocode) == Place(
+        "Utrecht", 52.0907, 5.1214
+    )
     assert resolve("Gron", home=home, places=places, geocode=no_geocode).lat == 53.2194
 
 
 def test_geocoding_last(files):
     home, places = files
     asked = []
-    place = resolve("Zwolle", home=home, places=places,
-                    geocode=lambda n: asked.append(n) or Place("Zwolle, Overijssel", 52.5, 6.1))
+    place = resolve(
+        "Zwolle",
+        home=home,
+        places=places,
+        geocode=lambda n: asked.append(n) or Place("Zwolle, Overijssel", 52.5, 6.1),
+    )
     assert asked == ["Zwolle"] and place.name == "Zwolle, Overijssel"
 
 

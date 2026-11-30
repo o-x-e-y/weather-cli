@@ -49,8 +49,9 @@ def _home(path: Path | None) -> Place:
     return Place("home", *point)
 
 
-def resolve(text: str, *, home: Path | None, places: Path | None,
-            geocode: Callable[[str], Place | None]) -> Place:
+def resolve(
+    text: str, *, home: Path | None, places: Path | None, geocode: Callable[[str], Place | None]
+) -> Place:
     """Coordinates, then home, then the named places, then geocoding."""
     text = text.strip()
     point = coords(text)

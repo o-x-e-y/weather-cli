@@ -17,7 +17,7 @@ python3Packages.buildPythonApplication {
   pythonImportsCheck = [ "weather" ];
 
   meta = {
-    description = "Hourly weather from Open-Meteo, for agents and terminals";
+    description = "Hour-by-hour weather for anywhere, in plain text, from Open-Meteo";
     license = lib.licenses.mit;
     mainProgram = "weather";
     platforms = lib.platforms.all;

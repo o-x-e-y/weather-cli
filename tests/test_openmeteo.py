@@ -51,8 +51,17 @@ def test_forecast_asks_for_enough_days_and_keeps_one(api):
     assert query["forecast_days"] == "3" and query["timezone"] == "Europe/Amsterdam"
     assert "precipitation_probability" in query["hourly"]
     assert len(rows) == 24 and rows[13] == {
-        "time": "13:00", "temp": 13.0, "feels": 11.0, "rh": 80, "rain": 0.0, "prob": 10,
-        "cloud": 50, "wind": 10.0, "gust": 20.0, "dir": 90}
+        "time": "13:00",
+        "temp": 13.0,
+        "feels": 11.0,
+        "rh": 80,
+        "rain": 0.0,
+        "prob": 10,
+        "cloud": 50,
+        "wind": 10.0,
+        "gust": 20.0,
+        "dir": 90,
+    }
 
 
 def test_beyond_the_horizon(api):
@@ -83,24 +92,61 @@ def test_source():
 
 
 def test_geocode_prefers_the_netherlands(api):
-    api.answer(GEO, {"results": [{"name": "Bergen", "admin1": "North Holland",
-                                  "country_code": "NL", "country": "The Netherlands",
-                                  "latitude": 52.67, "longitude": 4.70}]})
+    api.answer(
+        GEO,
+        {
+            "results": [
+                {
+                    "name": "Bergen",
+                    "admin1": "North Holland",
+                    "country_code": "NL",
+                    "country": "The Netherlands",
+                    "latitude": 52.67,
+                    "longitude": 4.70,
+                }
+            ]
+        },
+    )
     assert openmeteo.geocode("Bergen") == Place("Bergen, North Holland", 52.67, 4.70)
     assert api.calls[0][1]["countryCode"] == "NL"
 
 
 def test_geocode_falls_back_to_anywhere(api):
-    api.answer(GEO, {"generationtime_ms": 0.1},
-               {"results": [{"name": "Girona", "admin1": "Catalonia", "country_code": "ES",
-                             "country": "Spain", "latitude": 41.98, "longitude": 2.82}]})
+    api.answer(
+        GEO,
+        {"generationtime_ms": 0.1},
+        {
+            "results": [
+                {
+                    "name": "Girona",
+                    "admin1": "Catalonia",
+                    "country_code": "ES",
+                    "country": "Spain",
+                    "latitude": 41.98,
+                    "longitude": 2.82,
+                }
+            ]
+        },
+    )
     assert openmeteo.geocode("Girona") == Place("Girona, Catalonia, Spain", 41.98, 2.82)
     assert "countryCode" not in api.calls[1][1]
 
 
 def test_geocode_drops_a_province_named_like_the_town(api):
-    api.answer(GEO, {"results": [{"name": "Groningen", "admin1": "Groningen", "country_code": "NL",
-                                  "latitude": 53.22, "longitude": 6.57}]})
+    api.answer(
+        GEO,
+        {
+            "results": [
+                {
+                    "name": "Groningen",
+                    "admin1": "Groningen",
+                    "country_code": "NL",
+                    "latitude": 53.22,
+                    "longitude": 6.57,
+                }
+            ]
+        },
+    )
     assert openmeteo.geocode("Groningen").name == "Groningen"
 
 

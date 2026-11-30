@@ -69,8 +69,20 @@ def test_negative_day_is_a_date_not_a_flag(places, api, capsys):
 
 
 def test_geocodes_what_it_does_not_know(places, api, capsys):
-    api.answer(GEO, {"results": [{"name": "Zwolle", "admin1": "Overijssel", "country_code": "NL",
-                                  "latitude": 52.5125, "longitude": 6.09444}]})
+    api.answer(
+        GEO,
+        {
+            "results": [
+                {
+                    "name": "Zwolle",
+                    "admin1": "Overijssel",
+                    "country_code": "NL",
+                    "latitude": 52.5125,
+                    "longitude": 6.09444,
+                }
+            ]
+        },
+    )
     api.answer(FORECAST, hourly("2026-11-28"))
     assert main(["today", "-l", "Zwolle"]) == 0
     assert capsys.readouterr().out.startswith("Zwolle, Overijssel · Sat 28 Nov")
@@ -80,8 +92,10 @@ def test_geocodes_what_it_does_not_know(places, api, capsys):
 def test_unknown_place(places, api, capsys):
     api.answer(GEO, {}, {})
     assert main(["-l", "Qwxz"]) == 1
-    assert capsys.readouterr().err == \
-        "weather: no place called 'Qwxz' (try home, groningen, gron, lat,lon)\n"
+    assert (
+        capsys.readouterr().err
+        == "weather: no place called 'Qwxz' (try home, groningen, gron, lat,lon)\n"
+    )
 
 
 def test_no_home_needs_a_location(capsys):

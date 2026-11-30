@@ -45,10 +45,12 @@ def _path(variable: str) -> Path | None:
 
 def _locations(home: Path | None, places: Path | None) -> str:
     known = ", ".join(names(home, places)) or "none ($WEATHER_HOME_FILE, $WEATHER_PLACES_FILE)"
-    return (f"locations (-l{', default home' if home else ''}):\n"
-            f"  NAME                      {known}\n"
-            "  LAT,LON                   any coordinate pair\n"
-            "  anything else             a town, from Open-Meteo's geocoding (Netherlands first)\n")
+    return (
+        f"locations (-l{', default home' if home else ''}):\n"
+        f"  NAME                      {known}\n"
+        "  LAT,LON                   any coordinate pair\n"
+        "  anything else             a town, from Open-Meteo's geocoding (Netherlands first)\n"
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -60,11 +62,13 @@ def main(argv: list[str] | None = None) -> int:
         epilog="\n".join([COMMANDS, _locations(home, places), NOTES]),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("command", nargs="?", default="today", choices=list(ARITY),
-                        metavar="COMMAND")
+    parser.add_argument(
+        "command", nargs="?", default="today", choices=list(ARITY), metavar="COMMAND"
+    )
     parser.add_argument("args", nargs="*", metavar="ARGS")
-    parser.add_argument("-l", "--location", default="home" if home else None,
-                        help="a name, LAT,LON or a town")
+    parser.add_argument(
+        "-l", "--location", default="home" if home else None, help="a name, LAT,LON or a town"
+    )
     args = parser.parse_intermixed_args(argv)
 
     lo, hi = ARITY[args.command]
