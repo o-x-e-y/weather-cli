@@ -1,5 +1,5 @@
 {
-  description = "Hourly weather from Open-Meteo, for agents and terminals";
+  description = "Hour-by-hour weather for anywhere, in plain text, from Open-Meteo";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
